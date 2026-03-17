@@ -24,17 +24,25 @@ function RenderCashier({onUpdate,medicine,token}){
 
         }
 
-    return(<>
-        <h1> {medicine.name} </h1>
-        <p>  $ {medicine.price}</p>
-        <p>  {medicine.stockQuantity}</p>
-        <p> {medicine.batchNumber}</p>
-        <p> {medicine.expiryDate} </p>
-           <input type="number" name="quantity" value={med} placeholder="Quantity" onChange={changeHandler} />
-       <button onClick={()=> updateHandler()}> Sell </button>
-        </>
+   return(
+       <>
+           <h1 className="med-title"> {medicine.name} </h1>
+           <p className="med-text">  $ {medicine.price}</p>
+           <p className="med-text">  Stock: {medicine.stockQuantity}</p>
+           <p className="med-text">  Batch: {medicine.batchNumber}</p>
+           <p className="med-text">  Exp: {medicine.expiryDate} </p>
 
-        )
+           <input
+               className="form-input"
+               type="number"
+               name="quantity"
+               value={med}
+               placeholder="Qty"
+               onChange={changeHandler}
+           />
+           <button className="action-btn btn-sell" onClick={()=> updateHandler()}> Sell </button>
+       </>
+   )
 
     }
 export default RenderCashier

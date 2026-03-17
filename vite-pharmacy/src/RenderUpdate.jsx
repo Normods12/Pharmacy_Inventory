@@ -35,20 +35,23 @@ function RenderUpdate({onDelete,onUpdate,medicine,token}){
 
         }
 
-    return(<>
-        <h1> {medicine.name} </h1>
-        <p>  $ {medicine.price}</p>
-        <p>  {medicine.stockQuantity}</p>
-        <p> {medicine.batchNumber}</p>
-        <p> {medicine.expiryDate} </p>
-        <button onClick={() => deleteHandler()}>Delete</button>
-           <input type="text" name="name" value={med.name} placeholder="Name" onChange={changeHandler} />
+    return (
+            <>
+                <h1 className="med-title"> {medicine.name} </h1>
+                <p className="med-text">  $ {medicine.price}</p>
+                <p className="med-text">  Stock: {medicine.stockQuantity}</p>
+                <p className="med-text">  Batch: {medicine.batchNumber}</p>
+                <p className="med-text">  Exp: {medicine.expiryDate} </p>
 
-            <input type="number" name="price" value={med.price} placeholder="Price" onChange={changeHandler} />
-       <button onClick={()=> updateHandler()}> Update </button>
-        </>
+                <button className="action-btn btn-delete" onClick={() => deleteHandler()}>Delete</button>
 
-        )
+                <div style={{ marginTop: '15px', borderTop: '1px solid #eee', paddingTop: '15px' }}>
+                    <input className="form-input" type="text" name="name" value={med.name} placeholder="Name" onChange={changeHandler} />
+                    <input className="form-input" type="number" name="price" value={med.price} placeholder="Price" onChange={changeHandler} />
+                    <button className="action-btn btn-add" onClick={() => updateHandler()}> Update </button>
+                </div>
+            </>
+        );
 
     }
 export default RenderUpdate

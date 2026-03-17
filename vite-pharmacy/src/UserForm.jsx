@@ -22,22 +22,24 @@ function UserForm({onAdd,token}){
         .catch(error => console.error("Error Adding",error)
             )
         }
+return (
+        <div className="cashier-container">
+            <div className="medicine-card" style={{ width: "100%", maxWidth: "500px", marginBottom: "30px" }}>
+                <h2 className="med-title">Add New Medicine</h2>
+                <form onSubmit={handleSubmit}>
+                    <input className="form-input" type="text" name="name" value={med.name} placeholder="Name" onChange={changeHandler} />
+                    <input className="form-input" type="text" name="batchNumber" value={med.batchNumber} placeholder="Batch Number" onChange={changeHandler} />
+                    <input className="form-input" type="number" name="stockQuantity" value={med.stockQuantity} placeholder="Stock Quantity" onChange={changeHandler} />
+                    <input className="form-input" type="number" name="price" value={med.price} placeholder="Price" onChange={changeHandler} />
 
-return(<div>
-    <form onSubmit={handleSubmit}>
-        <input type="text" name="name" value={med.name} placeholder="Name" onChange={changeHandler} />
-                <input type="text" name="batchNumber" value={med.batchNumber} placeholder="Batch Number" onChange={changeHandler} />
+                    {/* Fixed 'name' to match your state variable 'expiryDate' */}
+                    <input className="form-input" type="date" name="expiryDate" value={med.expiryDate} placeholder="Date" onChange={changeHandler} />
 
-        <input type="number" name="stockQuantity" value={med.stockQuantity} placeholder="Stock Quantity" onChange={changeHandler} />
-
-        <input type="number" name="price" value={med.price} placeholder="Price" onChange={changeHandler} />
-
-        <input type="date" name="date" value={med.date} placeholder="Date" onChange={changeHandler} />
-        <button type="submit"> ADD </button>
-        </form>
-    </div>
-
-    )
+                    <button className="action-btn btn-add" type="submit"> ADD </button>
+                </form>
+            </div>
+        </div>
+    );
 
     }
 export default UserForm
